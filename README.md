@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/35819345/README.md)
 # Duygu Tahmini: Mimik Pratiği ve Odak Koçu
 
 **Otizm spektrumundaki çocuklar ve bireyler için, tarayıcıda çalışan yapay zekâ destekli mimik pratiği oyunu.**
@@ -13,7 +12,9 @@ Kullanıcı bir duyguyu taklit eder; sistem hem ifadenin **ne kadar benzediğini
 > **Yapay Zekâ ile Duygu Analizi** proje yarışması için geliştirilmiştir.
 > Bu proje bir tanı veya tedavi aracı **değildir**; uzman ve aile gözetiminde kullanılacak, destekleyici bir pratik aracıdır (bkz. [Etik ve sorumlu kullanım](#etik-gizlilik-ve-sorumlu-kullanım)).
 
-**Bağlantılar:** [Canlı uygulama](https://meteefgd.github.io/duygu_tahmin/) · [GitHub deposu](https://github.com/meteefgd/duygu_tahmin) · [Eğitim not defteri](notebooks/train_emotion_model.ipynb) · [Hata matrisi](assets/confusion_matrix.png)
+**Bağlantılar:** [Canlı uygulama](https://meteefgd.github.io/duygu_tahmin/) · [GitHub deposu](https://github.com/meteefgd/duygu_tahmin) · [Eğitim not defteri](train_emotion_model.ipynb) · [Hata matrisi](confusion_matrix.png)
+
+![Uygulama Arayüzü](demo.png)
 
 ---
 
@@ -179,7 +180,7 @@ Tüm sayılar, eğitimde ve model seçiminde kullanılmayan **3.424 görüntül�
 | `surprise` | 0,846 | 0,882 | 0,864 | 450 |
 | **Macro ortalama** | **0,810** | **0,821** | **0,816** | **3.424** |
 
-![ResNet18 test hata matrisi](assets/confusion_matrix.png)
+![ResNet18 test hata matrisi](confusion_matrix.png)
 
 **Yorum.** `happy` (%92 recall) ve `surprise` (%88) belirgin geometrik değişimler (ağız ve göz açıklığı, yanak kasları) nedeniyle iyi ayrışır. En zor çift `sad` ↔ `neutral`'dır: `sad` örneklerinin yaklaşık %22'si `neutral` olarak tahmin edilir; düşük yoğunluklu üzüntü 48×48 çözünürlükte nötr ifadeye çok yakındır. Uygulamada bu durum, kullanıcıya somut mimik ipucu vererek telafi edilmeye çalışılır.
 
@@ -227,7 +228,7 @@ python3 -m http.server 8000
 pip install -r requirements.txt
 ```
 
-[`notebooks/train_emotion_model.ipynb`](notebooks/train_emotion_model.ipynb) dosyasını Google Colab'da (T4 GPU önerilir) çalıştırın. Çıktılar: `model.onnx`, `confusion_matrix.png`, `faces.zip`. `model.onnx` ve `faces/` klasörünü repo köküne koyup commit etmeyi unutmayın; GitHub Pages yayını bunlara ihtiyaç duyar.
+[`train_emotion_model.ipynb`](train_emotion_model.ipynb) dosyasını Google Colab'da (T4 GPU önerilir) çalıştırın. Çıktılar: `model.onnx`, `confusion_matrix.png`, `faces.zip`. `model.onnx` ve `faces/` klasörünü repo köküne koyup commit etmeyi unutmayın; GitHub Pages yayını bunlara ihtiyaç duyar.
 
 **Teknoloji yığını.** PyTorch, Torchvision, scikit-learn · ONNX, ONNX Runtime Web 1.18.0 (WASM) · MediaPipe Tasks Vision 0.10.14 (BlazeFace) · HTML5, CSS3, Vanilla JS · GitHub Pages.
 
@@ -236,12 +237,11 @@ pip install -r requirements.txt
 ```text
 duygu_tahmin/
 ├── index.html                       # Web uygulaması (oyun, panel, tarayıcı içi çıkarım)
-├── model.onnx                       # Eğitilmiş ResNet18 (notebook ile üretilir, repoya eklenmeli)
+├── model.onnx                       # Eğitilmiş ResNet18 (notebook ile üretilir)
 ├── faces/                           # "Tahmin et" modu görselleri (notebook ile üretilir)
-├── notebooks/
-│   └── train_emotion_model.ipynb    # Veri hazırlama, eğitim, test, ONNX dışa aktarım
-├── assets/
-│   └── confusion_matrix.png         # ResNet18 test hata matrisi
+├── train_emotion_model.ipynb        # Veri hazırlama, eğitim, test, ONNX dışa aktarım
+├── confusion_matrix.png             # ResNet18 test hata matrisi
+├── demo.png                         # Uygulama arayüzü ekran görüntüsü
 ├── requirements.txt                 # Eğitim bağımlılıkları
 ├── CITATION.cff                     # Atıf bilgisi
 ├── LICENSE                          # MIT

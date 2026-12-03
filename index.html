@@ -11,8 +11,7 @@
 :root{--ink:#1B1F3B;--paper:#F2F8FF;--sun:#FFC93C;--mint:#2FCB8B;--sky:#4FA8F0;--rose:#FF6B6B;--line:#1B1F3B22}
 *{box-sizing:border-box}
 body{margin:0;font-family:'Fredoka',system-ui,sans-serif;background:var(--paper);color:var(--ink);min-height:100vh}
-header{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;flex-wrap:wrap;gap:8px}
-h1{margin:0;font-size:1.5rem;font-weight:700}
+header{display:flex;justify-content:flex-end;align-items:center;padding:14px 22px;flex-wrap:wrap;gap:8px}
 nav button{font:inherit;border:2px solid var(--ink);background:#fff;padding:6px 16px;border-radius:99px;cursor:pointer;margin-left:6px}
 nav button.on{background:var(--ink);color:#fff}
 main{max-width:1000px;margin:0 auto;padding:0 18px 40px}
@@ -57,7 +56,6 @@ select{font:inherit;padding:6px 10px;border:2px solid var(--ink);border-radius:1
 </head>
 <body>
 <header>
-  <h1>Yüz Ustası</h1>
   <nav><button id="tabMenu" class="on">Ana menü</button><button id="tabPanel">Eğitmen / ebeveyn paneli</button></nav>
 </header>
 <main>

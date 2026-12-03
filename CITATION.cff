@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Bu yazılımı kullanırsanız lütfen aşağıdaki bilgilerle atıf yapın."
+title: "Duygu Tahmini: Mimik Pratiği ve Odak Koçu"
+abstract: "Otizm spektrumundaki çocuklar ve bireyler için, tarayıcıda çalışan yapay zekâ destekli mimik pratiği ve mimik odağı oyunu. Tanı veya tedavi aracı değildir."
+type: software
+authors:
+  - family-names: "Uludağ"
+    given-names: "Hamza"
+  - family-names: "Gündoğdu"
+    given-names: "Mete"
+repository-code: "https://github.com/meteefgd/duygu_tahmin"
+url: "https://meteefgd.github.io/duygu_tahmin/"
+license: MIT
+date-released: "2026-12-03"
+keywords:
+  - facial expression recognition
+  - autism spectrum
+  - edge AI
+  - ONNX
+  - educational game
